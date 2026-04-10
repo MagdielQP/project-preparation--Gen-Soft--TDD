@@ -1,0 +1,45 @@
+# Dependencias
+node_modules/
+jspm_packages/
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Cobertura de pruebas (Jest)
+coverage/
+*.lcov
+
+# Build / Salida de compilación
+dist/
+build/
+
+# Variables de entorno (Seguridad)
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# IDEs y Editores
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Docker
+.docker/
+
+# Sistemas Operativos
+.DS_Store
+Thumbs.db
+
+# Husky
+.husky/_/

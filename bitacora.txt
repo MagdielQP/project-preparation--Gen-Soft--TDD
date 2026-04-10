@@ -1,0 +1,68 @@
+BITÁCORA DE TRABAJO: CONFIGURACIÓN DE ENTORNO CI/CD
+Proyecto: Preparación Base - Integración Continua
+Fecha: 10 de abril de 2026
+Estudiante: Isai Magdiel Quispe Perez
+Tiempo total: 33 minutos (11:05 AM - 11:38 AM)
+
+1. Preparación de Infraestructura (11:05 AM - 11:20 AM)
+Instalación y verificación de entorno base:
+
+Instalación de entorno base: NVM, Node.js (LTS), Git y Docker.
+
+Configuración de extensiones en VS Code: ESLint, Prettier, SonarQube, Jest, Error Lens, Git Lens y Docker.
+
+2. Configuración de Estándares de Código (11:20 AM - 11:25 AM)
+Inicialización del proyecto Node.js e instalación de dependencias de desarrollo:
+
+npm install --save-dev eslint prettier eslint-config-prettier eslint-plugin-prettier husky lint-staged
+
+Creación de archivos de configuración:
+
+.prettierrc: Configurado para usar comillas simples, tabulación de 2 espacios y final de línea lf.
+
+.eslintrc.json: Configurado para TypeScript con reglas estrictas (genera algunos errores, se cambio).
+    Ajuste de Configuración (ESLint v9): Se detectó una incompatibilidad con el formato .eslintrc.json tradicional. Se procedió a migrar a Flat Config (eslint.config.js) para asegurar compatibilidad con las versiones más recientes de Node.js y ESLint.
+
+3. Automatización de Git Hooks con Husky (11:25 AM - 11:30 AM)
+Inicialización de Husky: npx husky-init && npm install.
+
+Pre-commit: Configuración del script npx lint-staged para asegurar que el código subido cumpla con el formato y linting.
+
+Pre-push: Configuración de la restricción npx husky add .husky/pre-push "npm test" para evitar subir código que rompa los tests.
+
+4. Definición de Scripts en package.json (11:30 AM - 11:33 AM)
+Actualización de la sección scripts para incluir:
+
+test: Ejecución de Jest.
+
+lint: Ejecución de ESLint en todo el proyecto.
+
+format: Aplicación de formato con Prettier.
+
+Configuración de lint-staged para ejecutar correcciones automáticas solo en archivos modificados.
+
+5. Configuración de Pipeline CI con GitHub Actions (11:33 AM - 11:38 AM)
+Creación del flujo de trabajo en .github/workflows/ci.yml.
+
+Definición de etapas del Job quality-check:
+
+Checkout de código.
+
+Setup de Node.js (versiones 18.x y 20.x).
+
+Instalación limpia (npm ci).
+
+Auditoría de seguridad (npm audit).
+
+Verificación de formato, linting y tipos (TypeScript).
+
+Ejecución de pruebas unitarias.
+
+Verificación de compilación (build).
+
+ESTADO FINAL: Entorno de Integración Continua configurado y listo para el primer commit.
+
+NOTAS TÉCNICAS (Incidencias)
+Problema: El formato sugerido .eslintrc.json causaba errores de parseo debido a la versión instalada de ESLint (v9+).
+
+Solución: Se migró la configuración al objeto module.exports en un archivo de configuración plano, definiendo explícitamente los globales para Node.js y Jest para evitar falsos positivos en el análisis estático.
